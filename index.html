@@ -1,1 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7efe2">
+<title>Jane & Tosin — E-Wedding Programme</title>
+<style>
+:root {
+  --gold:#b68a2e;
+  --green:#163b2e;
+  --cream:#f8f0e3;
+}
+* { box-sizing:border-box; }
+html, body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#15110c;
+  font-family:Georgia, serif;
+}
+.app {
+  width:100%;
+  height:100%;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.deck {
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+}
+.slide {
+  display:none;
+  width:100%;
+  height:100%;
+  place-items:center;
+}
+.slide.active {
+  display:grid;
+  animation:fade .35s ease;
+}
+.slide img {
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  box-shadow:0 14px 44px rgba(0,0,0,.38);
+  user-select:none;
+  -webkit-user-drag:none;
+}
+@keyframes fade {
+  from { opacity:.25; transform:scale(.992); }
+  to { opacity:1; transform:scale(1); }
+}
+.topbar {
+  position:fixed;
+  top:max(10px, env(safe-area-inset-top));
+  right:12px;
+  z-index:20;
+}
+.controls {
+  position:fixed;
+  left:50%;
+  bottom:max(12px, env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:20;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:8px;
+  border-radius:999px;
+  background:rgba(18,14,9,.76);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);
+}
+button {
+  border:0;
+  border-radius:999px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:14px;
+  color:var(--green);
+  background:var(--cream);
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+button.primary {
+  color:white;
+  background:linear-gradient(135deg,#d7b45e,#9a6b16);
+}
+button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+.counter {
+  min-width:54px;
+  color:white;
+  text-align:center;
+  font:600 13px system-ui,sans-serif;
+}
+.music-note {
+  position:fixed;
+  right:12px;
+  bottom:82px;
+  z-index:19;
+  color:white;
+  background:rgba(18,14,9,.76);
+  border-radius:999px;
+  padding:8px 11px;
+  font:12px system-ui,sans-serif;
+}
+@media (max-width:640px) {
+  button { padding:9px 11px; font-size:12px; }
+  .controls { max-width:96%; }
+}
 
+.lyrics-slide { background:#f7efe2; padding:20px; overflow:auto; }
+.lyrics-card {
+  width:min(900px,96vw); min-height:min(1450px,94vh); margin:auto;
+  padding:54px 70px; text-align:center; color:#173d2e;
+  background:linear-gradient(rgba(255,250,240,.97),rgba(247,239,226,.97));
+  border:3px solid #b38927; border-radius:22px;
+  box-shadow:0 14px 44px rgba(0,0,0,.28); position:relative;
+}
+.lyrics-card:before,.lyrics-card:after {
+  content:"❀"; position:absolute; color:#b38927; font-size:44px;
+}
+.lyrics-card:before { top:18px; left:26px; }
+.lyrics-card:after { bottom:18px; right:26px; }
+.lyrics-monogram { font-size:64px; font-weight:700; color:#b38927; }
+.lyrics-card h1 { margin:6px 0 4px; font-size:58px; font-style:italic; color:#b38927; }
+.lyrics-card h2 { margin:0; font-size:30px; letter-spacing:2px; }
+.lyrics-scripture { margin:8px 0 18px; font-style:italic; color:#9a6b16; }
+.lyrics-divider { display:flex; align-items:center; gap:14px; justify-content:center; color:#b38927; margin:10px 0 26px; }
+.lyrics-divider span { height:1px; width:160px; background:#b38927; }
+.lyrics-text { font-size:27px; line-height:1.7; }
+.lyrics-footer { margin-top:28px; color:#b38927; font-style:italic; font-size:22px; }
+@media(max-width:640px){
+  .lyrics-card{padding:42px 24px; min-height:90vh;}
+  .lyrics-card h1{font-size:42px;}
+  .lyrics-text{font-size:20px; line-height:1.55;}
+  .lyrics-divider span{width:80px;}
+}
+
+
+/* Final lyrics-page fit fix */
+.lyrics-slide{
+  padding:8px 8px 86px !important;
+  overflow:auto !important;
+  align-items:start !important;
+}
+.lyrics-card{
+  width:min(760px,96vw) !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 auto !important;
+  padding:18px 28px 24px !important;
+  border-radius:16px !important;
+}
+.lyrics-monogram{font-size:38px !important; line-height:1 !important;}
+.lyrics-card h1{font-size:38px !important; line-height:1.05 !important; margin:4px 0 !important;}
+.lyrics-card h2{font-size:21px !important; line-height:1.1 !important; margin:4px 0 !important;}
+.lyrics-scripture{font-size:15px !important; margin:4px 0 8px !important;}
+.lyrics-divider{margin:6px 0 10px !important;}
+.lyrics-divider span{width:90px !important;}
+.lyrics-text{font-size:18px !important; line-height:1.34 !important;}
+.lyrics-footer{font-size:15px !important; margin-top:12px !important;}
+@media (max-width:640px){
+  .lyrics-slide{padding:6px 6px 82px !important;}
+  .lyrics-card{width:98vw !important; padding:12px 16px 18px !important;}
+  .lyrics-monogram{font-size:30px !important;}
+  .lyrics-card h1{font-size:30px !important;}
+  .lyrics-card h2{font-size:17px !important;}
+  .lyrics-scripture{font-size:12px !important;}
+  .lyrics-divider{margin:4px 0 7px !important;}
+  .lyrics-text{font-size:14px !important; line-height:1.28 !important;}
+  .lyrics-footer{font-size:12px !important; margin-top:8px !important;}
+}
+@media (max-height:740px){
+  .lyrics-card{padding-top:8px !important; padding-bottom:10px !important;}
+  .lyrics-monogram{font-size:24px !important;}
+  .lyrics-card h1{font-size:25px !important;}
+  .lyrics-card h2{font-size:15px !important;}
+  .lyrics-scripture{font-size:11px !important;}
+  .lyrics-text{font-size:12px !important; line-height:1.2 !important;}
+  .lyrics-footer{font-size:11px !important; margin-top:5px !important;}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="deck"><section class="slide active"><img src="assets/page-01.png" alt="Wedding programme page 1"></section>
+<section class="slide"><img src="assets/page-02.png" alt="Wedding programme page 2"></section>
+<section class="slide"><img src="assets/page-03.png" alt="Wedding programme page 3"></section>
+<section class="slide"><img src="assets/page-04.png" alt="Wedding programme page 4"></section>
+<section class="slide"><img src="assets/page-05.png" alt="Wedding programme page 5"></section>
+<section class="slide"><img src="assets/page-06.png" alt="Wedding programme page 6"></section>
+<section class="slide"><img src="assets/page-07.png" alt="Wedding programme page 7"></section>
+<section class="slide"><img src="assets/page-08.png" alt="Wedding programme page 8"></section>
+<section class="slide lyrics-slide">
+  <div class="lyrics-card">
+    <div class="lyrics-monogram">JT</div>
+    <h1>Opening Song</h1>
+    <h2>NOW WE ARE ONE</h2>
+    <p class="lyrics-scripture">Genesis 2:23, 24</p>
+    <div class="lyrics-divider"><span></span><b>♥</b><span></span></div>
+    <div class="lyrics-text">This is at last bone of my bone,<br>Flesh of my flesh; now I'm not alone.<br>God has provided a partner,<br>Someone to call my own.<br><br>Now we are one; now there can be<br>Blessings to share for you and for me.<br>As man and woman together,<br>We are a family.<br><br>Ev'ry day we'll serve our God above.<br>As he shows the way,<br>Unfailing love we'll display.<br>As we have vowed, so may it be.<br><br>Seasons of joy, may we come to see.<br>Oh, may we honor Jehovah,<br>And may you always be my love.</div>
+    <p class="lyrics-footer">Jane &amp; Tosin · 25 July 2026</p>
+  </div>
+</section>
+
+</div>
+
+  <div class="topbar">
+    <button id="musicBtn" aria-label="Play or pause music">♫ Music</button>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn">← Previous</button>
+    <button class="primary" id="homeBtn">Home</button>
+    <span class="counter" id="counter">1 / 8</span>
+    <button id="nextBtn">Next →</button>
+  </div>
+
+  <div class="music-note" id="musicNote">Tap “♫ Music” to play</div>
+</div>
+
+<audio id="music" loop preload="auto" src="assets/wedding-music.m4a"></audio>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let index = 0;
+
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const homeBtn = document.getElementById('homeBtn');
+const counter = document.getElementById('counter');
+
+function showPage(i) {
+  index = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((slide, n) => slide.classList.toggle('active', n === index));
+  counter.textContent = `${index + 1} / ${slides.length}`;
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === slides.length - 1;
+}
+
+prevBtn.onclick = () => showPage(index - 1);
+nextBtn.onclick = () => showPage(index + 1);
+homeBtn.onclick = () => showPage(0);
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showPage(index - 1);
+  if (event.key === 'ArrowRight') showPage(index + 1);
+  if (event.key === 'Home') showPage(0);
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', event => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive:true });
+
+document.addEventListener('touchend', event => {
+  const movement = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(movement) > 55) {
+    movement < 0 ? showPage(index + 1) : showPage(index - 1);
+  }
+}, { passive:true });
+
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+const musicNote = document.getElementById('musicNote');
+music.volume = 0.35;
+
+musicBtn.onclick = async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.textContent = '❚❚ Music';
+      musicNote.textContent = 'Music playing';
+    } catch (error) {
+      musicNote.textContent = 'Tap again to allow audio';
+    }
+  } else {
+    music.pause();
+    musicBtn.textContent = '♫ Music';
+    musicNote.textContent = 'Music paused';
+  }
+};
+
+showPage(0);
+</script>
+</body>
+</html>
